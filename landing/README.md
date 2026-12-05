@@ -16,18 +16,16 @@ The live CSS filename is a Vite content hash, and the fonts are Fontsource files
 
 ## What we cannot see about the current deploy
 
-This repo has no Wrangler config, no Pages workflow, and no commit that ever contained this page. GitHub Actions on `main` only runs lint and tests. The product container deploys separately, through Coolify, to [https://impressipes.bancroft.io](https://impressipes.bancroft.io) (`mise run deploy`).
+This repo has no Wrangler config and no Pages workflow. GitHub Actions on `main` only runs lint and tests. It does not deploy this page. The product container deploys separately, through Coolify, to [https://impressipes.bancroft.io](https://impressipes.bancroft.io) (`mise run deploy`).
 
-The `pages.dev` hostname and the cache headers show the live site is a Cloudflare Pages project. The project name is not in the response headers. This setup uses `impressipes`, which is the name to pass to Wrangler. There is no Cloudflare Pages API token available here, so the dashboard's git connection, production branch, and whether the current upload was a direct deploy or a Pages git build cannot be read. Nothing in this repo's history publishes the site, so merging alone does not update [https://impressipes.pages.dev](https://impressipes.pages.dev) until the command below runs with credentials.
+The `pages.dev` hostname and the cache headers show the live site is a Cloudflare Pages project. The project name is not in the response headers. This setup uses `impressipes`, which is the name to pass to Wrangler. A push to `main` does not update [https://impressipes.pages.dev](https://impressipes.pages.dev). Deploy it manually with the command below.
 
 ## Deploy
 
-From the repo root, with both variables set in the environment (do not commit them):
+CI does not deploy this page. From the repo root, with both variables set for that one command (do not commit them):
 
 ```bash
-export CLOUDFLARE_API_TOKEN=...
-export CLOUDFLARE_ACCOUNT_ID=...
-mise run deploy-landing
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... mise run deploy-landing
 ```
 
 That runs `pnpm nx run landing:deploy`, which is:
@@ -37,7 +35,5 @@ npx --yes wrangler@4.171.0 pages deploy landing --project-name impressipes
 ```
 
 `CLOUDFLARE_API_TOKEN` needs the Cloudflare **Account / Cloudflare Pages / Edit** permission. `CLOUDFLARE_ACCOUNT_ID` is the account that owns the `impressipes` Pages project. Wrangler reads both from the environment. `.assetsignore` keeps this README and `project.json` out of the upload.
-
-`.github/workflows/deploy-landing.yml` runs that same command on pushes to `main` that change `landing/` or the workflow. It reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from repository secrets. If either secret is missing, the job prints a skip line and exits successfully, and the live site stays as it is.
 
 `mise run deploy` is still the Coolify deploy for the app. It does not publish this folder.
