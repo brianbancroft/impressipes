@@ -23,7 +23,7 @@ Impressipes is **Apple-only for now**. The server and web app work in any browse
 | Apple Watch | Cross items off a list, even out of range of the phone |
 | Android, Windows, Linux apps | Not planned yet |
 
-There is no App Store build. To use the iPhone and Watch apps, build them yourself in Xcode with your own Apple Developer account (see [apps/ios/README.md](apps/ios/README.md)).
+There is no App Store build yet. Listing copy for a future submission is in [docs/app-store](docs/app-store/README.md). To use the iPhone and Watch apps today, build them yourself in Xcode with your own Apple Developer account (see [apps/ios/README.md](apps/ios/README.md)).
 
 ## Deploy to your own Coolify
 
@@ -72,7 +72,7 @@ Local sign-in email lands in Mailpit at http://localhost:8025. Other tasks: `mis
 
 ## More docs
 
-[Deploying](docs/deploy.md) · [MCP server](docs/mcp.md) · [iOS app](apps/ios/README.md) · [Codegen and database](docs/codegen-and-db.md) · [Information architecture](docs/information-architecture.md)
+[Deploying](docs/deploy.md) · [MCP server](docs/mcp.md) · [iOS app](apps/ios/README.md) · [App Store listing prep](docs/app-store/README.md) · [Codegen and database](docs/codegen-and-db.md) · [Information architecture](docs/information-architecture.md)
 
 ## License
 

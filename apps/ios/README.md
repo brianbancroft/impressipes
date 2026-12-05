@@ -1,6 +1,6 @@
 # Impressipes for iOS
 
-SwiftUI app for iPhone (iOS 18+). It reads recipes and runs shopping lists:
+SwiftUI app for iPhone (iOS 18+). It reads recipes and runs shopping lists. App Store listing text for a future submission, not entered in App Store Connect, is in [docs/app-store](../../docs/app-store/README.md).
 
 - **Lists**: make, rename, recolour and archive lists; quick-add items ("2 cans chickpeas"), add with details (quantity, aisle, note), edit, tick off, delete with undo, clear the basket. Changes from other people arrive live over the API's event stream.
 - **Recipes**: browse, search, filter by faves, want to make, under 30 minutes and tags; read ingredients and steps with a servings scaler; mark favourites or want to make; add a recipe's ingredients to a list, scaled.
