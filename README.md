@@ -6,6 +6,8 @@
 
 A small, self-hosted recipe book and shared shopping list for a household. You run the server; everyone you invite signs in to the same recipes and the same lists, and changes show up live on every device.
 
+The marketing and demo site is live at [https://impressipes.pages.dev](https://impressipes.pages.dev). Its source is [`landing/`](landing/README.md).
+
 - **Recipes**: write them on the web, with photos, tags, servings scaling, favourites and "want to make".
 - **Shopping lists**: quick-add ("2 cans chickpeas"), tick items off in the shop, add a recipe's ingredients to a list.
 - **Live and offline-tolerant**: lists sync across members in real time; check-offs made without signal are queued and sent later.
@@ -72,7 +74,7 @@ Local sign-in email lands in Mailpit at http://localhost:8025. Other tasks: `mis
 
 ## More docs
 
-[Self-hosting](docs/self-hosting/README.md) · [Deploying](docs/deploy.md) · [MCP server](docs/mcp.md) · [iOS app](apps/ios/README.md) · [Codegen and database](docs/codegen-and-db.md) · [Information architecture](docs/information-architecture.md)
+[Marketing site](https://impressipes.pages.dev) · [Self-hosting](docs/self-hosting/README.md) · [Deploying](docs/deploy.md) · [MCP server](docs/mcp.md) · [iOS app](apps/ios/README.md) · [Codegen and database](docs/codegen-and-db.md) · [Information architecture](docs/information-architecture.md)
 
 ## License
 

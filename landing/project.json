@@ -1,0 +1,16 @@
+{
+  "name": "landing",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "landing",
+  "tags": ["type:site"],
+  "targets": {
+    "deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx --yes wrangler@4.171.0 pages deploy landing --project-name impressipes",
+        "cwd": "."
+      }
+    }
+  }
+}

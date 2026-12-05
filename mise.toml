@@ -65,3 +65,7 @@ run = "pnpm nx run api-spec:codegen"
 [tasks.deploy]
 description = "Push the current branch and trigger a Coolify deploy"
 run = "scripts/deploy"
+
+[tasks.deploy-landing]
+description = "Deploy landing/ to the Cloudflare Pages project impressipes"
+run = "pnpm nx run landing:deploy"
