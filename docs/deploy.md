@@ -1,5 +1,7 @@
 # Deploying
 
+From-scratch guides for Docker Compose, Hetzner Cloud, Coolify, Railway, and Fly.io are in [self-hosting](self-hosting/README.md). This page is the shorter note for an instance that is already running.
+
 The root `Dockerfile` builds the SPA, embeds it in the Go binary (`apps/api/internal/web/static`) and ships the binary on distroless. One container serves everything on `$PORT` (default 8080):
 
 | Path | Served by |
