@@ -27,7 +27,7 @@ There is no App Store build. To use the iPhone and Watch apps, build them yourse
 
 ## Deploy to your own Coolify
 
-The repo's root `Dockerfile` builds the web app and the Go API into one small container serving everything on port 8080. You need a [Coolify](https://coolify.io) instance, a domain pointed at it, and a Postgres database.
+The repo's root `Dockerfile` builds the web app and the Go API into one small container serving everything on port 8080. You need a [Coolify](https://coolify.io) instance, a domain pointed at it, and a Postgres database. The same container on Docker Compose, a Hetzner Cloud server, Railway, or Fly.io is covered in [docs/self-hosting](docs/self-hosting/README.md).
 
 1. **Create a Postgres database.** In your Coolify project, add a new resource: **PostgreSQL 17**. Start it and copy its **Postgres URL (internal)**.
 2. **Create the application.** Add a new resource from a public (or your fork's) Git repository: `https://github.com/brianbancroft/impressipes`, branch `main`, build pack **Dockerfile**, port **8080**, and set your domain.
@@ -51,7 +51,7 @@ Redeploys are manual by default. [docs/deploy.md](docs/deploy.md) covers a one-c
 
 Skip this if you only use the web app with email sign-in. To let the iPhone app use passkeys and Sign in with Apple, you need a paid [Apple Developer](https://developer.apple.com) account.
 
-1. In the Developer portal, enable **Sign in with Apple** and **Associated Domains** on your App ID. Change the bundle ID prefix in `apps/ios/project.yml` to your own and set `DEVELOPMENT_TEAM` to your team.
+1. In the Developer portal, enable **Sign in with Apple** and **Associated Domains** on an App ID whose bundle ID is `ca.brianbancroft.impressipies`, and set `DEVELOPMENT_TEAM` in `apps/ios/project.yml` to your team. That bundle ID is compiled into the API (the association file and Apple token audience). There is no environment variable for a different one.
 2. Set `APPLE_TEAM_ID` on the Coolify app to your 10-character Team ID. This serves `/.well-known/apple-app-site-association`, which the iOS app needs for passkeys and for opening emailed links.
 3. *For the "Sign in with Apple" button on the web only:* create a **Services ID**, register your domain and return URL (`APP_URL`) on it, and set `APPLE_WEB_CLIENT_ID` to it.
 4. Build the iOS app in Xcode, launch it, and enter your server's URL on first launch.
@@ -72,7 +72,7 @@ Local sign-in email lands in Mailpit at http://localhost:8025. Other tasks: `mis
 
 ## More docs
 
-[Deploying](docs/deploy.md) · [MCP server](docs/mcp.md) · [iOS app](apps/ios/README.md) · [Codegen and database](docs/codegen-and-db.md) · [Information architecture](docs/information-architecture.md)
+[Self-hosting](docs/self-hosting/README.md) · [Deploying](docs/deploy.md) · [MCP server](docs/mcp.md) · [iOS app](apps/ios/README.md) · [Codegen and database](docs/codegen-and-db.md) · [Information architecture](docs/information-architecture.md)
 
 ## License
 
