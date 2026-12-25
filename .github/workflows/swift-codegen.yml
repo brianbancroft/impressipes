@@ -1,0 +1,28 @@
+name: Swift codegen
+
+# macOS runners are the most expensive kind, so this runs only when the spec or its Swift
+# package changes. ci.yml checks the Go and TypeScript output on every push.
+on:
+  push:
+    branches: [main]
+    paths:
+      - libs/api-spec/**
+      - .github/workflows/swift-codegen.yml
+  pull_request:
+    paths:
+      - libs/api-spec/**
+      - .github/workflows/swift-codegen.yml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  swift-codegen:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: mise run install
+      - name: Generated code (including Swift) matches openapi.yaml
+        run: libs/api-spec/scripts/check
